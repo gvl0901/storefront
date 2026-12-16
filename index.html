@@ -77,46 +77,46 @@
     font-size:0.7rem;
     letter-spacing:0.05em;
   }
-  
+
   /* Fixed column widths for items table */
   #itemsBody tr td:nth-child(1),
   thead tr th:nth-child(1) { width: 38%; }  /* Item */
-  
+
   #itemsBody tr td:nth-child(2),
   thead tr th:nth-child(2) { width: 22%; }  /* Item Data */
-  
+
   #itemsBody tr td:nth-child(3),
   thead tr th:nth-child(3) { width: 18%; }  /* Price */
-  
+
   #itemsBody tr td:nth-child(4),
   thead tr th:nth-child(4) { width: 22%; }  /* Qty */
-  
+
   /* Fixed column widths for cart table */
   #cartBody tr td:nth-child(1),
   #cartTable thead tr th:nth-child(1) { width: 32%; }  /* Item */
-  
+
   #cartBody tr td:nth-child(2),
   #cartTable thead tr th:nth-child(2) { width: 20%; }  /* Item Data */
-  
+
   #cartBody tr td:nth-child(3),
   #cartTable thead tr th:nth-child(3) { width: 12%; }  /* Qty */
-  
+
   #cartBody tr td:nth-child(4),
   #cartTable thead tr th:nth-child(4) { width: 16%; }  /* Price */
-  
+
   #cartBody tr td:nth-child(5),
   #cartTable thead tr th:nth-child(5) { width: 16%; }  /* Line Total */
-  
+
   #cartBody tr td:nth-child(6),
   #cartTable thead tr th:nth-child(6) { width: 12%; }  /* Remove Button */
-  
+
   .item-name{
     font-weight:600;
     display:block;
     margin-bottom:3px;
     font-size:0.88rem;
   }
-  
+
   .item-link{
     color:var(--accent);
     text-decoration:none;
@@ -124,7 +124,7 @@
     font-size:0.75rem;
   }
   .item-link:hover{text-decoration:underline;}
-  
+
   select.qty-select{
     background:var(--panel2);
     color:var(--text);
@@ -434,10 +434,13 @@
 <script>
   const ITEMS = [
     { batch:'B-1001', link:'https://example.com/data/b1001', itemData:'500g', price:25.00, name:'TC250' },
-    { batch:'B-1002', link:'https://example.com/data/b1002', itemData:'250ml', price:40.00, name:'Item 2' },
-    { batch:'B-1003', link:'https://example.com/data/b1003', itemData:'10 units', price:30.00, name:'Item 3' },
-    { batch:'B-1004', link:'https://example.com/data/b1004', itemData:'1kg', price:55.00, name:'Item 4' },
-    { batch:'B-1005', link:'https://example.com/data/b1005', itemData:'100 units', price:60.00, name:'Item 5' },
+    { batch:'B-1002', link:'https://example.com/data/b1002', itemData:'250ml', price:40.00, name:'TE250’ },
+    { batch:'B-1003', link:'https://example.com/data/b1003', itemData:'10 units', price:30.00, name:'TRA100' },
+    { batch:'B-1004', link:'https://example.com/data/b1004', itemData:'1kg', price:55.00, name:'TRA200' },
+    { batch:'B-1005', link:'https://example.com/data/b1005', itemData:'100 units', price:60.00, name:'SUS400' },
+{ batch:'B-1005', link:'https://example.com/data/b1005', itemData:'100 units', price:60.00, name:'SUS400' },
+{ batch:'B-1005', link:'https://example.com/data/b1005', itemData:'100 units', price:60.00, name:'SUS400' },
+{ batch:'B-1005', link:'https://example.com/data/b1005', itemData:'100 units', price:60.00, name:'SUS400' },
   ];
 
   const SHIPPING_FLAT = 35.00;
@@ -453,7 +456,7 @@
     ITEMS.forEach((item, idx) => {
       const tr = document.createElement('tr');
 
-      const qtyOptions = Array.from({length:11}, (_,i)=>i)
+      const qtyOptions = Array.from({length:10}, (_,i)=>i+1)
         .map(n => `<option value="${n}">${n}</option>`).join('');
 
       tr.innerHTML = `
