@@ -444,18 +444,18 @@
 
 <script>
   const ITEMS = [
-    { batch:'B-1001', link:'https://example.com/data/b1001', itemData:'12ml', price:25.00, name:'TC250', image:'images/tc250.png' },
-    { batch:'B-1002', link:'https://example.com/data/b1002', itemData:'12ml', price:40.00, name:'TE250' },
-    { batch:'B-1003', link:'https://example.com/data/b1003', itemData:'12ml', price:30.00, name:'TRA100' },
-    { batch:'B-1004', link:'https://example.com/data/b1004', itemData:'12ml', price:55.00, name:'TRA200' },
-    { batch:'B-1005', link:'https://example.com/data/b1005', itemData:'12ml', price:60.00, name:'Black Sun' },
-{ batch:'B-1005', link:'https://example.com/data/b1005', itemData:'12ml', price:60.00, name:'Black Pearl' },
-{ batch:'B-1005', link:'https://example.com/data/b1005', itemData:'12ml', price:60.00, name:'Bonsai' },
-{ batch:'B-1005', link:'https://example.com/data/b1005', itemData:'12ml', price:60.00, name:'SUS400' },
+    { batch:'B-1001', link:'https://example.com/data/b1001', itemData:'12ml', price:30.00, name:'TC250', image:'images/tc250.png' },
+    { batch:'B-1002', link:'https://example.com/data/b1002', itemData:'12ml', price:30.00, name:'TE250', image:'images/te250.png'  },
+    { batch:'B-1003', link:'https://example.com/data/b1003', itemData:'12ml', price:35.00, name:'TRA100', image:'images/ta100.png'  },
+    { batch:'B-1004', link:'https://example.com/data/b1004', itemData:'12ml', price:55.00, name:'TRA200', image:'images/ta200.png'  },
+    { batch:'B-1005', link:'https://example.com/data/b1005', itemData:'12ml', price:45.00, name:'Black Sun', image:'images/black sun.png'  },
+{ batch:'B-1005', link:'https://example.com/data/b1005', itemData:'12ml', price:45.00, name:'Black Pearl' },
+{ batch:'B-1005', link:'https://example.com/data/b1005', itemData:'12ml', price:30.00, name:'Bonsai' },
+{ batch:'B-1005', link:'https://example.com/data/b1005', itemData:'12ml', price:60.00, name:'SUS400', image:'images/tc250.png' },
   ];
 
   const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#1e222b"/><text x="40" y="44" font-size="11" fill="#9aa1ac" text-anchor="middle">No image</text></svg>');
-  const SHIPPING_FLAT = 35.00;
+  const SHIPPING_FLAT = 20.00;
   let cart = {}; // key: item index -> { qty, ...item }
 
   function money(n){
@@ -564,7 +564,7 @@
   });
 
   function copyEmail(){
-    const text = 'email@proton.me';
+    const text = 'GhostVectorLabs@proton.me';
     copyToClipboard(text, 'emailCopiedFlag');
   }
 
