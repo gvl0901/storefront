@@ -136,7 +136,7 @@
   }
   .item-link:hover{text-decoration:underline;}
 
-  select.qty-select{
+  .qty-select{
     background:var(--panel2);
     color:var(--text);
     border:1px solid var(--border);
@@ -468,9 +468,6 @@
     ITEMS.forEach((item, idx) => {
       const tr = document.createElement('tr');
 
-      const qtyOptions = Array.from({length:10}, (_,i)=>i+1)
-        .map(n => `<option value="${n}">${n}</option>`).join('');
-
       tr.innerHTML = `
         <td>
           <span class="item-name">${item.name}</span>
@@ -479,14 +476,29 @@
         </td>
         <td>${item.itemData}</td>
         <td>${money(item.price)}</td>
-        <td><select class="qty-select" id="qty-${idx}" onchange="updateQty(${idx})">${qtyOptions}</select></td>
+        <td><button type="button" class="qty-select" id="qty-${idx}" data-qty="0" onclick="updateQty(${idx})" title="Click to set quantity (0-99)">0</button></td>
       `;
       tbody.appendChild(tr);
     });
   }
 
   function updateQty(idx){
-    const qty = parseInt(document.getElementById('qty-'+idx).value, 10);
+    const btn = document.getElementById('qty-'+idx);
+    let qty = null;
+    let input = btn.dataset.qty;
+    while(qty === null){
+      input = prompt('Enter quantity (whole number 0-99):', input);
+      if(input === null) return; // cancelled
+      const s = input.trim();
+      if(/^\d{1,2}$/.test(s)){
+        qty = parseInt(s, 10);
+      } else {
+        alert('Invalid quantity. Enter a whole number from 0 to 99.');
+        input = btn.dataset.qty;
+      }
+    }
+    btn.dataset.qty = qty;
+    btn.textContent = qty;
     const item = ITEMS[idx];
     if(qty > 0){
       if(cart[idx]){
@@ -502,6 +514,8 @@
 
   function removeFromCart(idx){
     delete cart[idx];
+    const btn = document.getElementById('qty-'+idx);
+    if(btn){ btn.dataset.qty = 0; btn.textContent = 0; }
     renderCart();
   }
 
